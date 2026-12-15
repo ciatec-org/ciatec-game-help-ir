@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class CicloEntregaManager : MonoBehaviour
 {
@@ -19,10 +18,14 @@ public class CicloEntregaManager : MonoBehaviour
 
     void Start()
     {
-        // Lê o total de entregas da ficha da fase (FaseDataSO) se vier do Menu
         if (GameManager.Instance != null && GameManager.Instance.faseAtualSelecionada != null)
         {
             entregasNecessarias = GameManager.Instance.faseAtualSelecionada.entregasParaVencer;
+        }
+
+        if (GameplayUIController.Instance != null)
+        {
+            GameplayUIController.Instance.AtualizarContadorEntregas(entregasConcluidas, entregasNecessarias);
         }
     }
 
@@ -30,52 +33,60 @@ public class CicloEntregaManager : MonoBehaviour
     {
         estaCarregandoPacote = true;
         corAtualCarregada = pacote.corDoPacote;
+        TelemetryManager.Instance?.RegistrarEvento("package_collected", $"cor_pacote:{corAtualCarregada}");
         ultimoPacoteColetado = pacote;
 
-        // Esconde o pacote do chão e mostra na frente do robô com a cor certa
         pacote.gameObject.SetActive(false);
+
+        Material matEscolhido = ObterMaterialPorCor(corAtualCarregada);
         if (pacoteCarregadoVisual != null)
         {
             pacoteCarregadoVisual.SetActive(true);
             MeshRenderer render = pacoteCarregadoVisual.GetComponent<MeshRenderer>();
-            if (render != null) render.material = ObterMaterialPorCor(corAtualCarregada);
+            if (render != null) render.material = matEscolhido;
         }
 
-        Debug.Log($"Pacote {corAtualCarregada} coletado! Siga as placas dessa cor.");
+        if (GameplayUIController.Instance != null)
+        {
+            Color corHUD = (matEscolhido != null) ? matEscolhido.color : Color.blue;
+            GameplayUIController.Instance.AtualizarIndicadorPacote(true, corHUD, corAtualCarregada.ToString());
+        }
     }
 
     public void TentarEntregarNoSetor(CorSetor corDoSetor)
     {
+        TelemetryManager.Instance?.RegistrarEvento("delivery_attempted", $"setor_tentado:{corDoSetor}|setor_alvo:{corAtualCarregada}");
         if (corDoSetor == corAtualCarregada)
         {
-            // Entrega correta!
             estaCarregandoPacote = false;
             entregasConcluidas++;
+            TelemetryManager.Instance?.RegistrarEvento("delivery_completed", $"total_entregas:{entregasConcluidas}");
 
             if (pacoteCarregadoVisual != null)
                 pacoteCarregadoVisual.SetActive(false);
 
-            Debug.Log($"Entrega concluída! ({entregasConcluidas}/{entregasNecessarias})");
+            if (GameplayUIController.Instance != null)
+            {
+                GameplayUIController.Instance.AtualizarIndicadorPacote(false, Color.gray, "");
+                GameplayUIController.Instance.AtualizarContadorEntregas(entregasConcluidas, entregasNecessarias);
+            }
 
-            // Verifica condição de vitória (completar max_deliveries)
+            // Verifica condição de vitória e exibe a Tela de Conclusão antes de ir para Results
             if (entregasConcluidas >= entregasNecessarias)
             {
-                Debug.Log("Fase Concluída com Sucesso!");
-                SceneManager.LoadScene("Results");
+
+                TelemetryManager.Instance?.FinalizarESalvarSessao("phase_completed");
+                if (GameplayUIController.Instance != null){
+                    GameplayUIController.Instance.MostrarTelaConclusao(entregasConcluidas);
+                }
             }
             else if (ultimoPacoteColetado != null)
             {
-                // Alterna a cor do próximo pacote e o faz reaparecer para a próxima entrega
                 ultimoPacoteColetado.corDoPacote = (corAtualCarregada == CorSetor.Azul) ? CorSetor.Verde : CorSetor.Azul;
                 MeshRenderer renderChao = ultimoPacoteColetado.GetComponent<MeshRenderer>();
                 if (renderChao != null) renderChao.material = ObterMaterialPorCor(ultimoPacoteColetado.corDoPacote);
                 ultimoPacoteColetado.gameObject.SetActive(true);
             }
-        }
-        else
-        {
-            // Setor incorreto: mantém a caixa com o robô, sem punição nem Game Over
-            Debug.Log($"Setor {corDoSetor} não corresponde ao pacote {corAtualCarregada}. Consulte as placas!");
         }
     }
 

@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 2192895129986902815}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.5, z: 6}
+  m_LocalPosition: {x: 6.9381924, y: 2.5, z: 5.9915004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -49,12 +49,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3908151ba1e0ff38e98600748a6d8bf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ControladorPlacas
-  quantidadePlacas: 2
-  placas:
-  - {fileID: 8310578795520889290}
-  - {fileID: 6713656950538713319}
-  - {fileID: 4259538306081194227}
-  - {fileID: 6620176274719153449}
+  placaNorte: {fileID: 4259538306081194227}
+  placaSul: {fileID: 6620176274719153449}
+  placaLeste: {fileID: 8310578795520889290}
+  placaOeste: {fileID: 6713656950538713319}
+  norteAtiva: 1
+  sulAtiva: 1
+  lesteAtiva: 1
+  oesteAtiva: 1
 --- !u!1 &3758256699294735490
 GameObject:
   m_ObjectHideFlags: 0
@@ -187,7 +189,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1976227910571942711
 Transform:
   m_ObjectHideFlags: 0
@@ -299,7 +301,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &3220782248279526184
 Transform:
   m_ObjectHideFlags: 0
