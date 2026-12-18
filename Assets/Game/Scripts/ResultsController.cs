@@ -141,19 +141,16 @@ public class ResultsController : MonoBehaviour
         // Converte a estabilidade em um índice percentual (quanto menor a variação brusca, maior a suavidade)
         float suavidadeTrajetoria = Mathf.Clamp(100f - (variacaoMedia * 40f), 0f, 100f);
 
-        // Atualiza os textos na interface
+        // Atualiza os textos na interface da criança (apenas fase e entregas; métricas ficam no arquivo)
         if (txtInfoSessao != null)
-            txtInfoSessao.text = $"Fase {dados.phase_number}  |  Origem: {origemDados}";
+            txtInfoSessao.text = $"Fase {dados.phase_number}";
 
         if (txtMetricasPrincipais != null)
         {
-            txtMetricasPrincipais.text =
-                $"• <b>Entregas Realizadas:</b> {entregasConcluidas}\n\n" +
-                $"• <b>Latência Angular (Hesitação em Cruzamentos):</b> {latenciaMedia:F2} s\n\n" +
-                $"• <b>Eficiência da Rota:</b> {eficienciaRota:F1}%  ({distanciaPercorrida:F1} m percorridos)\n\n" +
-                $"• <b>Suavidade da Trajetória:</b> {suavidadeTrajetoria:F1}%\n\n" +
-                $"• <b>Recálculos de Rota (Backtracks):</b> {totalBacktracks}";
+            txtMetricasPrincipais.text = $"• <b>Entregas Realizadas:</b> {entregasConcluidas}";
         }
+
+        Debug.Log($"[Results] Origem: {origemDados} | Entregas: {entregasConcluidas} | Latência: {latenciaMedia:F2}s | Eficiência: {eficienciaRota:F1}% ({distanciaPercorrida:F1}m) | Suavidade: {suavidadeTrajetoria:F1}% | Backtracks: {totalBacktracks}");
     }
 
     private float ExtrairLatenciaDoDetalhe(string detalhe)
@@ -166,7 +163,7 @@ public class ResultsController : MonoBehaviour
         {
             if (parte.StartsWith("latencia:"))
             {
-                string valorStr = parte.Replace("latencia:", "").Replace("s", "").Trim();
+                string valorStr = parte.Replace("latencia:", "").Replace("s", "").Trim().Replace(',', '.');
                 if (float.TryParse(valorStr, NumberStyles.Float, CultureInfo.InvariantCulture, out float resultado))
                     return resultado;
             }

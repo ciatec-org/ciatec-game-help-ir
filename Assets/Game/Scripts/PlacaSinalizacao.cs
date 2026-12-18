@@ -6,12 +6,19 @@ public class PlacaSinalizacao : MonoBehaviour
     public bool smokeEligible = true; // Define se esta placa pode receber fumaça
     public GameObject objetoVisualFumaca;
 
+    public bool FumacaAtiva { get; private set; }
+
     public void AplicarConfiguracaoFumaca(bool ativarFumaca, float densidade)
     {
-        if (objetoVisualFumaca == null) return;
+        if (objetoVisualFumaca == null)
+        {
+            FumacaAtiva = false;
+            return;
+        }
 
         // Só ativa a fumaça se a fase tiver fumaça E esta placa for elegível
         bool mostrar = ativarFumaca && smokeEligible && densidade > 0.01f;
+        FumacaAtiva = mostrar;
         objetoVisualFumaca.SetActive(mostrar);
 
         if (mostrar)

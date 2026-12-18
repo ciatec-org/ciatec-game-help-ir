@@ -83,4 +83,19 @@ public class RoboController : MonoBehaviour
         transform.position = posicaoSeguraAtual;
         transform.rotation = rotacaoSeguraAtual;
     }
+
+    public bool TemInputAtivo()
+    {
+        bool teclado = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ||
+                       Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ||
+                       Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ||
+                       Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow);
+
+        bool touch = (btnFrente != null && btnFrente.estaPressionado) ||
+                     (btnTras != null && btnTras.estaPressionado) ||
+                     (btnEsquerda != null && btnEsquerda.estaPressionado) ||
+                     (btnDireita != null && btnDireita.estaPressionado);
+
+        return teclado || touch;
+    }
 }

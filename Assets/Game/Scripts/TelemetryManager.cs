@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -17,12 +18,22 @@ public class TelemetryManager : MonoBehaviour
     private float tempoInicioFase;
     private float cronometroAmostra;
     private bool sessaoAtiva = false;
+    private string caminhoArquivoSessao;
+
+    // Referências para input touch e estado de entrega
+    private RoboController roboController;
+    private CicloEntregaManager cicloEntregaManager;
+
+    // Variáveis para velocidade por deslocamento entre amostras
+    private Vector3 ultimaPosicaoAmostra;
+    private float ultimoTempoAmostra;
 
     // Variáveis para detectar retorno de caminho (backtrack)
     private Vector3 direcaoReferencia;
     private float distanciaDesdeReferencia = 0f;
     private Vector3 ultimaPosicao;
     private float cooldownBacktrack = 0f;
+    private float ultimoEventoFumaca = -10f;
 
     public static string UltimoArquivoSalvo { get; private set; }
 
@@ -49,12 +60,19 @@ public class TelemetryManager : MonoBehaviour
             start_timestamp = DateTime.UtcNow.ToString("o")
         };
 
+        string nomeArquivo = $"helpir_telemetria_fase{numFase}_{DateTime.Now:yyyyMMdd_HHmmss}.json";
+        caminhoArquivoSessao = Path.Combine(Application.persistentDataPath, nomeArquivo);
+
         tempoInicioFase = Time.time;
+        ultimoTempoAmostra = Time.time;
         sessaoAtiva = true;
 
         if (roboTransform != null)
         {
+            roboController = roboTransform.GetComponent<RoboController>();
+            cicloEntregaManager = roboTransform.GetComponent<CicloEntregaManager>();
             ultimaPosicao = roboTransform.position;
+            ultimaPosicaoAmostra = roboTransform.position;
             direcaoReferencia = roboTransform.forward;
         }
 
@@ -82,14 +100,25 @@ public class TelemetryManager : MonoBehaviour
 
     private void GravarAmostraContinua()
     {
-        float velocidade = (roboRigidbody != null) ? roboRigidbody.linearVelocity.magnitude : 0f;
-        bool temInput = Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.01f ||
+        float agora = Time.time;
+        float dt = agora - ultimoTempoAmostra;
+        float velocidade = 0f;
+        if (dt > 0.0001f)
+        {
+            float distancia = Vector3.Distance(roboTransform.position, ultimaPosicaoAmostra);
+            velocidade = distancia / dt;
+        }
+        ultimaPosicaoAmostra = roboTransform.position;
+        ultimoTempoAmostra = agora;
+
+        bool temInput = (roboController != null && roboController.TemInputAtivo()) ||
+                        Mathf.Abs(Input.GetAxisRaw("Horizontal")) > 0.01f ||
                         Mathf.Abs(Input.GetAxisRaw("Vertical")) > 0.01f ||
                         velocidade > 0.05f;
 
         AmostraContinua amostra = new AmostraContinua
         {
-            tempoDecorrido = Mathf.Round((Time.time - tempoInicioFase) * 1000f) / 1000f,
+            tempoDecorrido = Mathf.Round((agora - tempoInicioFase) * 1000f) / 1000f,
             pos_x = Mathf.Round(roboTransform.position.x * 100f) / 100f,
             pos_y = Mathf.Round(roboTransform.position.y * 100f) / 100f,
             pos_z = Mathf.Round(roboTransform.position.z * 100f) / 100f,
@@ -103,6 +132,15 @@ public class TelemetryManager : MonoBehaviour
 
     private void VerificarBacktrack()
     {
+        // Voltar do setor sem pacote para buscar outra caixa é navegação normal, não backtrack
+        if (cicloEntregaManager != null && !cicloEntregaManager.estaCarregandoPacote)
+        {
+            ultimaPosicao = roboTransform.position;
+            direcaoReferencia = roboTransform.forward;
+            distanciaDesdeReferencia = 0f;
+            return;
+        }
+
         float deslocamento = Vector3.Distance(roboTransform.position, ultimaPosicao);
         ultimaPosicao = roboTransform.position;
 
@@ -115,7 +153,9 @@ public class TelemetryManager : MonoBehaviour
                 float angulo = Vector3.Angle(direcaoReferencia, roboTransform.forward);
                 if (angulo >= 145f)
                 {
-                    RegistrarEvento("backtrack_detected", $"posicao:({roboTransform.position.x:F1},{roboTransform.position.z:F1})");
+                    string posX = roboTransform.position.x.ToString("F1", CultureInfo.InvariantCulture);
+                    string posZ = roboTransform.position.z.ToString("F1", CultureInfo.InvariantCulture);
+                    RegistrarEvento("backtrack_detected", $"posicao:({posX},{posZ})");
                     direcaoReferencia = roboTransform.forward;
                     distanciaDesdeReferencia = 0f;
                     cooldownBacktrack = 3f; // Evita registros duplicados na mesma curva
@@ -127,6 +167,19 @@ public class TelemetryManager : MonoBehaviour
     public void RegistrarEvento(string tipoEvento, string detalhe = "")
     {
         if (!sessaoAtiva || relatorioAtual == null) return;
+
+        if (tipoEvento == "sign_occluded_encountered")
+        {
+            if (Time.time - ultimoEventoFumaca < 4f) return;
+            ultimoEventoFumaca = Time.time;
+        }
+
+        if ((tipoEvento == "package_collected" || tipoEvento == "delivery_completed") && roboTransform != null)
+        {
+            direcaoReferencia = roboTransform.forward;
+            distanciaDesdeReferencia = 0f;
+            cooldownBacktrack = 2f;
+        }
 
         EventoTelemetria novoEvento = new EventoTelemetria
         {
@@ -156,15 +209,18 @@ public class TelemetryManager : MonoBehaviour
     {
         if (relatorioAtual == null) return;
 
-        string json = JsonUtility.ToJson(relatorioAtual, true);
-        string nomeArquivo = $"helpir_telemetria_fase{relatorioAtual.phase_number}_{DateTime.Now:yyyyMMdd_HHmmss}.json";
-        string caminhoCompleto = Path.Combine(Application.persistentDataPath, nomeArquivo);
+        if (string.IsNullOrEmpty(caminhoArquivoSessao))
+        {
+            string nomeArquivo = $"helpir_telemetria_fase{relatorioAtual.phase_number}_{DateTime.Now:yyyyMMdd_HHmmss}.json";
+            caminhoArquivoSessao = Path.Combine(Application.persistentDataPath, nomeArquivo);
+        }
 
-        File.WriteAllText(caminhoCompleto, json);
-        UltimoArquivoSalvo = caminhoCompleto;
-        PlayerPrefs.SetString("UltimoArquivoTelemetria", caminhoCompleto);
+        string json = JsonUtility.ToJson(relatorioAtual, true);
+        File.WriteAllText(caminhoArquivoSessao, json);
+        UltimoArquivoSalvo = caminhoArquivoSessao;
+        PlayerPrefs.SetString("UltimoArquivoTelemetria", caminhoArquivoSessao);
         PlayerPrefs.Save();
 
-        Debug.Log($"[Telemetria Offline-First] Salvo em: {caminhoCompleto}");
+        Debug.Log($"[Telemetria Offline-First] Salvo em: {caminhoArquivoSessao}");
     }
 }
