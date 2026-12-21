@@ -21,6 +21,6 @@ MonoBehaviour:
   entregasParaVencer: 5
   temFumacaNasPlacas: 1
   densidadeFumaca: 0.5
-  temCorredoresBloqueados: 1
+  temCorredoresBloqueados: 0
   quantidadeBloqueios: 0
   nomeCenaGameplay: Gameplay
