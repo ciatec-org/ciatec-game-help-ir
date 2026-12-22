@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using UnityEngine;
@@ -28,11 +29,22 @@ public class TelemetryManager : MonoBehaviour
     private Vector3 ultimaPosicaoAmostra;
     private float ultimoTempoAmostra;
 
+    [Header("Detecção de Backtrack (por trajetória)")]
+    [Tooltip("Distância mínima (m) voltando por um trecho já percorrido na mesma entrega.")]
+    public float distanciaMinimaBacktrack = 1.5f;
+    [Tooltip("Raio (m) para considerar que o robô passou pelo mesmo trecho.")]
+    public float raioCorrespondenciaCaminho = 1.0f;
+    [Tooltip("Espaçamento mínimo (m) entre pontos salvos da trajetória.")]
+    public float distanciaMinimaEntrePontos = 0.25f;
+
     // Variáveis para detectar retorno de caminho (backtrack)
-    private Vector3 direcaoReferencia;
-    private float distanciaDesdeReferencia = 0f;
-    private Vector3 ultimaPosicao;
-    private float cooldownBacktrack = 0f;
+    private readonly List<Vector2> pontosRotaEntrega = new List<Vector2>();
+    private readonly List<float> distanciasAcumuladasEntrega = new List<float>();
+    private bool emRetornoBacktrack = false;
+    private bool backtrackRegistradoNesteRetorno = false;
+    private float distanciaRetornoAcumulada = 0f;
+    private Vector2 ultimaPosicaoVerificada;
+    private bool temUltimaPosicaoVerificada = false;
     private float ultimoEventoFumaca = -10f;
 
     public static string UltimoArquivoSalvo { get; private set; }
@@ -71,10 +83,9 @@ public class TelemetryManager : MonoBehaviour
         {
             roboController = roboTransform.GetComponent<RoboController>();
             cicloEntregaManager = roboTransform.GetComponent<CicloEntregaManager>();
-            ultimaPosicao = roboTransform.position;
             ultimaPosicaoAmostra = roboTransform.position;
-            direcaoReferencia = roboTransform.forward;
         }
+        ResetarRastreioBacktrack();
 
         RegistrarEvento("phase_start", $"fase:{numFase}");
     }
@@ -82,9 +93,6 @@ public class TelemetryManager : MonoBehaviour
     void Update()
     {
         if (!sessaoAtiva || roboTransform == null || Time.timeScale == 0f) return;
-
-        if (cooldownBacktrack > 0f)
-            cooldownBacktrack -= Time.deltaTime;
 
         // 1. Gravação contínua periódica (posição, orientação, velocidade e input)
         cronometroAmostra += Time.deltaTime;
@@ -130,37 +138,112 @@ public class TelemetryManager : MonoBehaviour
         relatorioAtual.amostrasContinuas.Add(amostra);
     }
 
+    private void ResetarRastreioBacktrack()
+    {
+        pontosRotaEntrega.Clear();
+        distanciasAcumuladasEntrega.Clear();
+        emRetornoBacktrack = false;
+        backtrackRegistradoNesteRetorno = false;
+        distanciaRetornoAcumulada = 0f;
+        temUltimaPosicaoVerificada = false;
+    }
+
     private void VerificarBacktrack()
     {
-        // Voltar do setor sem pacote para buscar outra caixa é navegação normal, não backtrack
+        // Só conta depois de coletar a caixa e antes de entregar
         if (cicloEntregaManager != null && !cicloEntregaManager.estaCarregandoPacote)
         {
-            ultimaPosicao = roboTransform.position;
-            direcaoReferencia = roboTransform.forward;
-            distanciaDesdeReferencia = 0f;
+            ResetarRastreioBacktrack();
             return;
         }
 
-        float deslocamento = Vector3.Distance(roboTransform.position, ultimaPosicao);
-        ultimaPosicao = roboTransform.position;
+        Vector2 posAtual = new Vector2(roboTransform.position.x, roboTransform.position.z);
 
-        if (deslocamento > 0.005f)
+        if (pontosRotaEntrega.Count == 0)
         {
-            distanciaDesdeReferencia += deslocamento;
-            // Após andar pelo menos 1.5m em um corredor, verifica se inverteu > 145 graus
-            if (distanciaDesdeReferencia >= 1.5f && cooldownBacktrack <= 0f)
+            pontosRotaEntrega.Add(posAtual);
+            distanciasAcumuladasEntrega.Add(0f);
+            ultimaPosicaoVerificada = posAtual;
+            temUltimaPosicaoVerificada = true;
+            return;
+        }
+
+        if (!temUltimaPosicaoVerificada)
+        {
+            ultimaPosicaoVerificada = posAtual;
+            temUltimaPosicaoVerificada = true;
+            return;
+        }
+
+        float passo = Vector2.Distance(posAtual, ultimaPosicaoVerificada);
+        if (passo < 0.01f) return; // Ignora micro-oscilações ou giro parado no lugar
+        ultimaPosicaoVerificada = posAtual;
+
+        int ultimoIndice = pontosRotaEntrega.Count - 1;
+        float distAteUltimo = Vector2.Distance(posAtual, pontosRotaEntrega[ultimoIndice]);
+        float distanciaTotal = distanciasAcumuladasEntrega[ultimoIndice];
+
+        // Ignora a ponta recente (> raioCorrespondenciaCaminho) para não disparar andando reto ou em curva de 90°
+        int indiceAntigoMaisProximo = -1;
+        float distAntigoMaisProximo = float.MaxValue;
+        float menorDistQualquer = distAteUltimo;
+
+        for (int i = 0; i < pontosRotaEntrega.Count; i++)
+        {
+            float d = Vector2.Distance(posAtual, pontosRotaEntrega[i]);
+            if (d < menorDistQualquer)
+                menorDistQualquer = d;
+
+            float trechoAtras = distanciaTotal - distanciasAcumuladasEntrega[i];
+            if (trechoAtras >= raioCorrespondenciaCaminho + 0.15f && d < distAntigoMaisProximo)
             {
-                float angulo = Vector3.Angle(direcaoReferencia, roboTransform.forward);
-                if (angulo >= 145f)
-                {
-                    string posX = roboTransform.position.x.ToString("F1", CultureInfo.InvariantCulture);
-                    string posZ = roboTransform.position.z.ToString("F1", CultureInfo.InvariantCulture);
-                    RegistrarEvento("backtrack_detected", $"posicao:({posX},{posZ})");
-                    direcaoReferencia = roboTransform.forward;
-                    distanciaDesdeReferencia = 0f;
-                    cooldownBacktrack = 3f; // Evita registros duplicados na mesma curva
-                }
+                distAntigoMaisProximo = d;
+                indiceAntigoMaisProximo = i;
             }
+        }
+
+        // Voltando sobre um trecho já percorrido nessa entrega (funciona de frente e de ré)
+        if (indiceAntigoMaisProximo >= 0 && distAntigoMaisProximo <= raioCorrespondenciaCaminho)
+        {
+            if (!emRetornoBacktrack)
+            {
+                emRetornoBacktrack = true;
+                backtrackRegistradoNesteRetorno = false;
+                distanciaRetornoAcumulada = 0f;
+            }
+
+            distanciaRetornoAcumulada += passo;
+
+            if (!backtrackRegistradoNesteRetorno && distanciaRetornoAcumulada >= distanciaMinimaBacktrack)
+            {
+                string posX = roboTransform.position.x.ToString("F1", CultureInfo.InvariantCulture);
+                string posZ = roboTransform.position.z.ToString("F1", CultureInfo.InvariantCulture);
+                string distStr = distanciaRetornoAcumulada.ToString("F1", CultureInfo.InvariantCulture);
+                RegistrarEvento("backtrack_detected", $"posicao:({posX},{posZ})|retorno:{distStr}m");
+                backtrackRegistradoNesteRetorno = true;
+            }
+            return;
+        }
+
+        // Saiu completamente da rota antiga: retoma registro em terreno novo
+        if (emRetornoBacktrack)
+        {
+            if (menorDistQualquer > raioCorrespondenciaCaminho)
+            {
+                emRetornoBacktrack = false;
+                backtrackRegistradoNesteRetorno = false;
+                distanciaRetornoAcumulada = 0f;
+                pontosRotaEntrega.Add(posAtual);
+                distanciasAcumuladasEntrega.Add(distanciaTotal + distAteUltimo);
+            }
+            return;
+        }
+
+        // Avanço normal: salva novo ponto ao andar pelo menos distanciaMinimaEntrePontos
+        if (distAteUltimo >= distanciaMinimaEntrePontos)
+        {
+            pontosRotaEntrega.Add(posAtual);
+            distanciasAcumuladasEntrega.Add(distanciaTotal + distAteUltimo);
         }
     }
 
@@ -174,11 +257,9 @@ public class TelemetryManager : MonoBehaviour
             ultimoEventoFumaca = Time.time;
         }
 
-        if ((tipoEvento == "package_collected" || tipoEvento == "delivery_completed") && roboTransform != null)
+        if (tipoEvento == "package_collected" || tipoEvento == "delivery_completed")
         {
-            direcaoReferencia = roboTransform.forward;
-            distanciaDesdeReferencia = 0f;
-            cooldownBacktrack = 2f;
+            ResetarRastreioBacktrack();
         }
 
         EventoTelemetria novoEvento = new EventoTelemetria
