@@ -4,9 +4,9 @@ doc: Plano de trabalho
 doc_extenso: Agile Backlog Document
 titulo: Help-IR
 subtitulo: Plano de trabalho do jogo de iniciação científica do Caique
-versao: v1.1
-mudanca: o gerador de fases por arquivo de texto no Core e o visual da caixa no HUD, ideias do Caique (26/11/2026); v1.0 reescrito no molde do Caça às Cores
-data: 26/11/2026
+versao: v1.2
+mudanca: a definição de voltar pelo caminho (`backtrack_detected`), decidida pelo orientador em 21/12/2026; v1.1 o gerador de fases por arquivo de texto no Core e o visual da caixa no HUD, ideias do Caique (26/11/2026); v1.0 reescrito no molde do Caça às Cores
+data: 21/12/2026
 projeto_vinculado: Help-IR
 organizacao: CIATec
 triple_diamond:
@@ -15,7 +15,7 @@ pesquisador: Carlos Monteiro
 tipo: backlog
 status: rascunho
 data_criacao: 25/11/2026
-data_atualizacao: 26/11/2026
+data_atualizacao: 21/12/2026
 ---
 
 # 1 COMO USAR ESTE PLANO
@@ -516,7 +516,8 @@ O fim da fase e a conclusão que avança, o teto de tempo, a pausa com as config
 
 - `RT-15` — Registro contínuo e silencioso de biomarcadores (hesitação, eficiência e suavidade de rota)
 - §3.2, LAC-21 — chegar a uma intersecção e escolher a direção geram um evento cada; coletar, tentar entregar (com o setor tentado e o esperado, sem marcar certo ou errado) e entregar também
-- LAC-21 — encontrar placa ocultada e encontrar bloqueio (com o tipo) e dar ré geram um evento cada; início e fim de sessão e de fase, pausa e retomada também
+- LAC-21 — encontrar placa ocultada e encontrar bloqueio (com o tipo) geram um evento cada; início e fim de sessão e de fase, pausa e retomada também
+- LAC-21 — voltar pelo caminho gera um evento (`backtrack_detected`): entre sair da doca com a caixa e entregar, o robô volta por um trecho que já percorreu nessa mesma entrega, por pelo menos 1,5 m, de frente ou de ré; virar na doca não conta
 - §3.2 — todo evento leva o tempo desde o início da partida (`offset_ms`), nunca o horário do relógio
 - §3.2, LG-Cai-19 — posição, orientação, velocidade e entrada ativa são amostradas, 10 vezes por segundo, e a amostragem para na pausa e no fim de fase
 - §8 linha 4 — nada da coleta aparece na tela
@@ -525,11 +526,12 @@ O fim da fase e a conclusão que avança, o teto de tempo, a pausa com as config
 
 - Dado o robô se aproximando de um cruzamento, quando chega a ele e vira à direita, então ficam gravados a chegada e a direção, com o tempo de cada uma.
 - Dado a caixa azul da vez, quando o robô entra no setor verde, então fica gravada a tentativa, com o setor tentado e o esperado.
+- Dado o robô com a caixa azul, quando entra no corredor do setor verde e volta, então fica gravado um `backtrack_detected`; e uma entrega sem desvio não grava nenhum.
 - Dado 10 s de partida, quando a fase está rodando, então há cerca de 100 amostras; e, em 5 s de pausa, nenhuma.
 
 | Task | O que fazer | Horas e camada |
 | --- | --- | --- |
-| T-04.3.1 | Registrador de eventos em C# puro, com o `offset_ms` desde o início, e teste EditMode; ligar os eventos de navegação e de entrega da LAC-21: chegar à intersecção, escolher a direção, dar ré, coletar, tentar entregar (com o setor tentado e o esperado) e entregar | 2 h · telemetria |
+| T-04.3.1 | Registrador de eventos em C# puro, com o `offset_ms` desde o início, e teste EditMode; ligar os eventos de navegação e de entrega da LAC-21: chegar à intersecção, escolher a direção, voltar pelo caminho, coletar, tentar entregar (com o setor tentado e o esperado) e entregar | 2 h · telemetria |
 | T-04.3.2 | Ligar os eventos de sessão, de fase, de pausa e de retomada e os de perturbação (`sign_occluded_encountered` e `corridor_blocked_encountered`, com o tipo); teste PlayMode: uma partida curta grava a sequência esperada | 2 h · telemetria |
 | T-04.3.3 | Amostragem de posição, orientação, velocidade e entrada, 10 vezes por segundo, só com a fase rodando; teste PlayMode: 10 s de partida dão cerca de 100 amostras, e a pausa não dá nenhuma | 2 h · telemetria |
 
@@ -1026,7 +1028,7 @@ LAC-01 a LAC-06 são as linhas da §13 do SGDD, na ordem dela; LAC-07 em diante 
 | LAC-18 | Com que entrada o terapeuta pausa e interrompe | §9.3 | **Decidida pelo orientador em 26/11/2026 (LG-Cai-16; a criança pausa também pelo Esc, e [Sair] volta ao menu sem passar pela conclusão):** F10 no PC e segurar o botão de pausa por 3 s; abre o painel do mediador | Fora do alcance de um clique acidental da criança | US-06.1 |
 | LAC-19 | Regra de avanço; botão de avanço; seletor de fases da `fase0` | §4.3, §10.3, §11.2 | **Decidida pelo orientador em 26/11/2026 no botão e na janela (LG-Cai-06, LG-Cai-07):** o avanço olha 3 partidas seguidas (configurável), o mediador pode liberar a fase pelo painel, e o botão da conclusão leva à próxima partida, com um ícone diferente quando a fase muda. **Provisória, a confirmar:** desempenho da partida = % de entregas feitas na primeira tentativa e no tempo-alvo (v0.9: especificação da regra de avanço, que roda no backend); a primeira sessão passa pela Fase 0. **Conforme a implementação do aluno (v0.8):** o seletor de fases fica no menu da criança ([Jogar], o `ClicarStart`, abre o carrossel, e tocar o card central abre a fase); e ele fica como está, com todas as fases abertas (LA-13, decidida pelo código na v0.9) | Mede consistência e não acerto bruto (GP-03); mantém o botão sem interrupção (§10.3-4) | US-01.2, US-05.1, US-04.1, US-06.3 |
 | LAC-20 | A fumaça só esconde a placa ou também barra | §2.1, §4.1, §4.2 B, §10.2, §11.1 | Só esconde a placa; a desaceleração do §4.2 B vale diante do bloqueio físico; a fumaça é uma camada estática de opacidade, sem partículas | O §11.1 separa fumaça (opacidade da placa, Fases 2, 3 e 5) de bloqueio (vias, Fases 4 e 5) | US-03.2, US-03.3 |
-| LAC-21 | O modelo de eventos e telemetria não está no SGDD | sugestões §1; roteiro 9 | **Decidida pelo orientador em 26/11/2026 (LG-Cai-19; hesitação = segundos na intersecção abaixo de 0,05 m/s sem comando; eficiência = rota mínima dividida pela percorrida; suavidade = 1 dividido pelas arrancadas da entrega; 10 amostras por segundo; arquivos locais):** O modelo das sugestões §1.3 e §1.4, inteiro, com `offset_ms` | É a proposta que já existe e cobre as métricas da §3.2 | antiga US-07.1, US-04.3 |
+| LAC-21 | O modelo de eventos e telemetria não está no SGDD | sugestões §1; roteiro 9 | **Decidida pelo orientador em 26/11/2026 (LG-Cai-19; hesitação = segundos na intersecção abaixo de 0,05 m/s sem comando; eficiência = rota mínima dividida pela percorrida; suavidade = 1 dividido pelas arrancadas da entrega; 10 amostras por segundo; arquivos locais):** O modelo das sugestões §1.3 e §1.4, inteiro, com `offset_ms`. **Completada pelo orientador em 21/12/2026:** voltar pelo caminho (`backtrack_detected`) é, entre sair da doca com a caixa e entregar, voltar por um trecho que o robô já percorreu nessa mesma entrega, por pelo menos 1,5 m, de frente ou de ré. Não é erro: é sinal de recálculo de rota. Virar na doca não conta | É a proposta que já existe e cobre as métricas da §3.2 | antiga US-07.1, US-04.3 |
 | LAC-22 | Ajuste adaptativo sem conexão | §4.2 D, §4.3, §13 | **Decidida pelo orientador em 26/11/2026 (v0.9):** a adaptação é do backend (padrão CIATEC); o jogo não calcula ajuste nem progressão. Sem conexão, e enquanto a API não existe, um provedor local devolve os parâmetros fixos do preset da fase, sem ajuste durante a fase; o ajuste do servidor está em `ABD-1-Caique-api.md` | A regra fica num lugar só, o do padrão CIATEC, e o Core segue jogável sem rede | US-06.3 |
 | LAC-23 | Instrução em Libras sem requisito | §3A, §4.4 | **Decidida pelo orientador em 26/11/2026 (LG-Cai-20; até a gravação, um intérprete desenhado provisório; **a gravação por intérprete continua pendência**):** Janela de vídeo em Libras por etapa da Fase 0, desligada por padrão, gravada por intérprete | O GP-01 a pede; ligável, não pesa para quem não usa | US-05.2 |
 | LAC-24 | Duas tabelas de hipóteses na §13A, com textos diferentes | §13A | Vale a segunda tabela (H-01 a H-10) | É a mais completa e a única com H-07 a H-10 | nenhuma: fora do jogo (antiga US-10.4 e antiga US-10.5 cortadas) |
