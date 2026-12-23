@@ -36,11 +36,16 @@ public class TelemetryManager : MonoBehaviour
     public float raioCorrespondenciaCaminho = 1.0f;
     [Tooltip("Espaçamento mínimo (m) entre pontos salvos da trajetória.")]
     public float distanciaMinimaEntrePontos = 0.25f;
+    [Tooltip("Raio automático (m) ao redor da coleta usado se não houver AreaDoca na cena.")]
+    public float raioAreaDocaFallback = 2.5f;
 
     // Variáveis para detectar retorno de caminho (backtrack)
     private readonly List<Vector2> pontosRotaEntrega = new List<Vector2>();
     private readonly List<float> distanciasAcumuladasEntrega = new List<float>();
+    private bool temAreaDocaNaCena = false;
     private bool roboNaDoca = false;
+    private bool aguardandoSairDaDoca = false;
+    private Vector2 posicaoColetaPacote;
     private bool emRetornoBacktrack = false;
     private bool backtrackRegistradoNesteRetorno = false;
     private float ultimoEventoFumaca = -10f;
@@ -83,6 +88,8 @@ public class TelemetryManager : MonoBehaviour
             cicloEntregaManager = roboTransform.GetComponent<CicloEntregaManager>();
             ultimaPosicaoAmostra = roboTransform.position;
         }
+        temAreaDocaNaCena = FindFirstObjectByType<AreaDoca>() != null;
+        aguardandoSairDaDoca = false;
         ResetarRastreioBacktrack();
 
         RegistrarEvento("phase_start", $"fase:{numFase}");
@@ -161,6 +168,17 @@ public class TelemetryManager : MonoBehaviour
         }
 
         Vector2 posAtual = new Vector2(roboTransform.position.x, roboTransform.position.z);
+
+        // Fallback automático caso não exista um trigger AreaDoca configurado na cena
+        if (!temAreaDocaNaCena && aguardandoSairDaDoca)
+        {
+            if (Vector2.Distance(posAtual, posicaoColetaPacote) <= raioAreaDocaFallback)
+            {
+                ResetarRastreioBacktrack();
+                return;
+            }
+            aguardandoSairDaDoca = false;
+        }
 
         if (pontosRotaEntrega.Count == 0)
         {
@@ -245,8 +263,18 @@ public class TelemetryManager : MonoBehaviour
             ultimoEventoFumaca = Time.time;
         }
 
-        if (tipoEvento == "package_collected" || tipoEvento == "delivery_completed")
+        if (tipoEvento == "package_collected")
         {
+            ResetarRastreioBacktrack();
+            if (roboTransform != null)
+            {
+                posicaoColetaPacote = new Vector2(roboTransform.position.x, roboTransform.position.z);
+                aguardandoSairDaDoca = !temAreaDocaNaCena;
+            }
+        }
+        else if (tipoEvento == "delivery_completed")
+        {
+            aguardandoSairDaDoca = false;
             ResetarRastreioBacktrack();
         }
 
