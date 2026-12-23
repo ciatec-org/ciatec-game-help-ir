@@ -40,11 +40,9 @@ public class TelemetryManager : MonoBehaviour
     // Variáveis para detectar retorno de caminho (backtrack)
     private readonly List<Vector2> pontosRotaEntrega = new List<Vector2>();
     private readonly List<float> distanciasAcumuladasEntrega = new List<float>();
+    private bool roboNaDoca = false;
     private bool emRetornoBacktrack = false;
     private bool backtrackRegistradoNesteRetorno = false;
-    private float distanciaRetornoAcumulada = 0f;
-    private Vector2 ultimaPosicaoVerificada;
-    private bool temUltimaPosicaoVerificada = false;
     private float ultimoEventoFumaca = -10f;
 
     public static string UltimoArquivoSalvo { get; private set; }
@@ -138,20 +136,25 @@ public class TelemetryManager : MonoBehaviour
         relatorioAtual.amostrasContinuas.Add(amostra);
     }
 
+    public void DefinirRoboNaDoca(bool naDoca)
+    {
+        roboNaDoca = naDoca;
+        if (naDoca)
+            ResetarRastreioBacktrack();
+    }
+
     private void ResetarRastreioBacktrack()
     {
         pontosRotaEntrega.Clear();
         distanciasAcumuladasEntrega.Clear();
         emRetornoBacktrack = false;
         backtrackRegistradoNesteRetorno = false;
-        distanciaRetornoAcumulada = 0f;
-        temUltimaPosicaoVerificada = false;
     }
 
     private void VerificarBacktrack()
     {
-        // Só conta depois de coletar a caixa e antes de entregar
-        if (cicloEntregaManager != null && !cicloEntregaManager.estaCarregandoPacote)
+        // Só conta depois de sair da doca com a caixa e antes de entregar
+        if (roboNaDoca || (cicloEntregaManager != null && !cicloEntregaManager.estaCarregandoPacote))
         {
             ResetarRastreioBacktrack();
             return;
@@ -163,21 +166,8 @@ public class TelemetryManager : MonoBehaviour
         {
             pontosRotaEntrega.Add(posAtual);
             distanciasAcumuladasEntrega.Add(0f);
-            ultimaPosicaoVerificada = posAtual;
-            temUltimaPosicaoVerificada = true;
             return;
         }
-
-        if (!temUltimaPosicaoVerificada)
-        {
-            ultimaPosicaoVerificada = posAtual;
-            temUltimaPosicaoVerificada = true;
-            return;
-        }
-
-        float passo = Vector2.Distance(posAtual, ultimaPosicaoVerificada);
-        if (passo < 0.01f) return; // Ignora micro-oscilações ou giro parado no lugar
-        ultimaPosicaoVerificada = posAtual;
 
         int ultimoIndice = pontosRotaEntrega.Count - 1;
         float distAteUltimo = Vector2.Distance(posAtual, pontosRotaEntrega[ultimoIndice]);
@@ -209,16 +199,15 @@ public class TelemetryManager : MonoBehaviour
             {
                 emRetornoBacktrack = true;
                 backtrackRegistradoNesteRetorno = false;
-                distanciaRetornoAcumulada = 0f;
             }
 
-            distanciaRetornoAcumulada += passo;
+            float distanciaRetornada = distanciaTotal - distanciasAcumuladasEntrega[indiceAntigoMaisProximo];
 
-            if (!backtrackRegistradoNesteRetorno && distanciaRetornoAcumulada >= distanciaMinimaBacktrack)
+            if (!backtrackRegistradoNesteRetorno && distanciaRetornada >= distanciaMinimaBacktrack)
             {
                 string posX = roboTransform.position.x.ToString("F1", CultureInfo.InvariantCulture);
                 string posZ = roboTransform.position.z.ToString("F1", CultureInfo.InvariantCulture);
-                string distStr = distanciaRetornoAcumulada.ToString("F1", CultureInfo.InvariantCulture);
+                string distStr = distanciaRetornada.ToString("F1", CultureInfo.InvariantCulture);
                 RegistrarEvento("backtrack_detected", $"posicao:({posX},{posZ})|retorno:{distStr}m");
                 backtrackRegistradoNesteRetorno = true;
             }
@@ -232,7 +221,6 @@ public class TelemetryManager : MonoBehaviour
             {
                 emRetornoBacktrack = false;
                 backtrackRegistradoNesteRetorno = false;
-                distanciaRetornoAcumulada = 0f;
                 pontosRotaEntrega.Add(posAtual);
                 distanciasAcumuladasEntrega.Add(distanciaTotal + distAteUltimo);
             }
