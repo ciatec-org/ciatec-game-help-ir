@@ -1,15 +1,18 @@
 using UnityEngine;
 
-public class PacoteColetavel : MonoBehaviour
+namespace HelpIR
 {
-    public CorSetor corDoPacote = CorSetor.Azul;
-
-    void OnTriggerEnter(Collider other)
+    public class PacoteColetavel : MonoBehaviour
     {
-        CicloEntregaManager entregas = other.GetComponent<CicloEntregaManager>();
-        if (entregas != null && !entregas.estaCarregandoPacote)
+        public CorSetor corDoPacote = CorSetor.Azul;
+
+        void OnTriggerEnter(Collider other)
         {
-            entregas.ColetarPacote(this);
+            CicloEntregaManager entregas = other.GetComponent<CicloEntregaManager>();
+            if (entregas != null && !entregas.estaCarregandoPacote)
+            {
+                entregas.ColetarPacote(this);
+            }
         }
     }
 }

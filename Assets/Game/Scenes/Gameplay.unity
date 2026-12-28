@@ -247,7 +247,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ce0002eb6fe247c19cf2b27138f3c6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotaoTouchDirecional
+  m_EditorClassIdentifier: HelpIR::HelpIR.BotaoTouchDirecional
 --- !u!114 &210362342
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -944,7 +944,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 801b403b752ed0d8d9116a687e1f94bd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetorEntrega
+  m_EditorClassIdentifier: HelpIR::HelpIR.SetorEntrega
   corDesteSetor: 0
 --- !u!1 &395065987
 GameObject:
@@ -1572,7 +1572,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a847d15cccd162bd1bb5e6b8f70a1a95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectorObstaculoTelemetria
+  m_EditorClassIdentifier: HelpIR::HelpIR.DetectorObstaculoTelemetria
   tipo: 0
   identificador: Fumaca_01
 --- !u!1 &504759531
@@ -2260,7 +2260,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ce0002eb6fe247c19cf2b27138f3c6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotaoTouchDirecional
+  m_EditorClassIdentifier: HelpIR::HelpIR.BotaoTouchDirecional
 --- !u!114 &766949733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2423,7 +2423,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4b777032870052849a76c1cc88218cec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PacoteColetavel
+  m_EditorClassIdentifier: HelpIR::HelpIR.PacoteColetavel
   corDoPacote: 0
 --- !u!1001 &806506415
 PrefabInstance:
@@ -3685,7 +3685,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37977aaef66ac0929b62efac55ccf5eb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacaSinalizacao
+  m_EditorClassIdentifier: HelpIR::HelpIR.PlacaSinalizacao
   smokeEligible: 1
   objetoVisualFumaca: {fileID: 1779889454}
 --- !u!1 &1204071443
@@ -4635,7 +4635,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ce0002eb6fe247c19cf2b27138f3c6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotaoTouchDirecional
+  m_EditorClassIdentifier: HelpIR::HelpIR.BotaoTouchDirecional
 --- !u!114 &1414904247
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5075,7 +5075,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ce0002eb6fe247c19cf2b27138f3c6c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BotaoTouchDirecional
+  m_EditorClassIdentifier: HelpIR::HelpIR.BotaoTouchDirecional
 --- !u!114 &1471542611
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5832,7 +5832,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b93b94ace2c8e2394aea93420dfeb591, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CicloEntregaManager
+  m_EditorClassIdentifier: HelpIR::HelpIR.CicloEntregaManager
   pacoteCarregadoVisual: {fileID: 2034551122}
   matAzul: {fileID: 2100000, guid: ecadecff681c4e780ae6cc871f541775, type: 2}
   matVerde: {fileID: 2100000, guid: fce80eb85b722316cb97b509788e06fe, type: 2}
@@ -5851,7 +5851,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9470fa50026664bdc9656a60bfc70549, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RoboController
+  m_EditorClassIdentifier: HelpIR::HelpIR.RoboController
   velocidadeBase: 3.5
   velocidadeGiroBase: 110
   btnFrente: {fileID: 1471542610}
@@ -6100,7 +6100,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 09261c7edc9c594868180717d8e17b9b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TutorialAnimacaoLoop
+  m_EditorClassIdentifier: HelpIR::HelpIR.TutorialAnimacaoLoop
   passosVisuais:
   - {fileID: 276984294}
   - {fileID: 1204071444}
@@ -6260,7 +6260,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b8cb2ea468454416186344850f3081fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PontoIntersecao
+  m_EditorClassIdentifier: HelpIR::HelpIR.PontoIntersecao
   idIntersecao: Intersecao_01
   raioDeteccaoFumaca: 4.5
   cooldownFumaca: 4
@@ -6469,7 +6469,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2a53cd9d04c042c82a53110c09340988, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CorredorBloqueavel
+  m_EditorClassIdentifier: HelpIR::HelpIR.CorredorBloqueavel
   blockable: 1
 --- !u!114 &1694620904
 MonoBehaviour:
@@ -6482,7 +6482,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a847d15cccd162bd1bb5e6b8f70a1a95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectorObstaculoTelemetria
+  m_EditorClassIdentifier: HelpIR::HelpIR.DetectorObstaculoTelemetria
   tipo: 1
   identificador: Obstaculo_01
 --- !u!65 &1694620905
@@ -6522,7 +6522,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 37977aaef66ac0929b62efac55ccf5eb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlacaSinalizacao
+  m_EditorClassIdentifier: HelpIR::HelpIR.PlacaSinalizacao
   smokeEligible: 1
   objetoVisualFumaca: {fileID: 455936265}
 --- !u!1001 &1710614990
@@ -6773,7 +6773,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a847d15cccd162bd1bb5e6b8f70a1a95, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DetectorObstaculoTelemetria
+  m_EditorClassIdentifier: HelpIR::HelpIR.DetectorObstaculoTelemetria
   tipo: 0
   identificador: "Fuma\xE7a_02"
 --- !u!1 &1784568425
@@ -6806,7 +6806,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 98c67b90891ee31578fe10dd5a9ffa84, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PerturbacoesManager
+  m_EditorClassIdentifier: HelpIR::HelpIR.PerturbacoesManager
   painelTutorialVisual: {fileID: 1665174392}
 --- !u!4 &1784568427
 Transform:
@@ -6834,7 +6834,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: be77d8cefdae01b9b8bd7d2a4dd92135, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameplayUIController
+  m_EditorClassIdentifier: HelpIR::HelpIR.GameplayUIController
   imgIndicadorPacote: {fileID: 1665174394}
   txtStatusPacote: {fileID: 395065989}
   txtContadorEntregas: {fileID: 1420793961}
@@ -6854,7 +6854,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 557b75c2cbd29957b997cfab3cc91247, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TelemetryManager
+  m_EditorClassIdentifier: HelpIR::HelpIR.TelemetryManager
   roboTransform: {fileID: 1629557188}
   roboRigidbody: {fileID: 1629557184}
   intervaloAmostragem: 0.1
@@ -7017,7 +7017,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 801b403b752ed0d8d9116a687e1f94bd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetorEntrega
+  m_EditorClassIdentifier: HelpIR::HelpIR.SetorEntrega
   corDesteSetor: 1
 --- !u!1 &1890576280
 GameObject:
@@ -7237,7 +7237,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 801b403b752ed0d8d9116a687e1f94bd, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SetorEntrega
+  m_EditorClassIdentifier: HelpIR::HelpIR.SetorEntrega
   corDesteSetor: 1
 --- !u!1001 &1916821336
 PrefabInstance:
@@ -8031,6 +8031,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1338436350}
     m_Modifications:
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -8040,7 +8044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8073,6 +8077,14 @@ PrefabInstance:
     - target: {fileID: 4772915389162499186, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_Name
       value: Marker_AreaDoca
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631329275194739, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7450967026141191940, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

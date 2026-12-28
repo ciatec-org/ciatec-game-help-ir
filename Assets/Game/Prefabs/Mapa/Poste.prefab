@@ -48,7 +48,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3908151ba1e0ff38e98600748a6d8bf5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControladorPlacas
+  m_EditorClassIdentifier: HelpIR::HelpIR.ControladorPlacas
   placaNorte: {fileID: 4259538306081194227}
   placaSul: {fileID: 6620176274719153449}
   placaLeste: {fileID: 8310578795520889290}

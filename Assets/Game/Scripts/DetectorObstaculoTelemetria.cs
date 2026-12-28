@@ -1,23 +1,26 @@
 using UnityEngine;
 
-public class DetectorObstaculoTelemetria : MonoBehaviour
+namespace HelpIR
 {
-    public enum TipoObstaculo { FumacaNaPlaca, CorredorBloqueado }
-    public TipoObstaculo tipo = TipoObstaculo.CorredorBloqueado;
-    public string identificador = "Obstaculo_01";
-
-    private float ultimoRegistro = -10f;
-
-    void OnTriggerEnter(Collider other)
+    public class DetectorObstaculoTelemetria : MonoBehaviour
     {
-        if (other.GetComponent<RoboController>() == null) return;
-        if (Time.time - ultimoRegistro < 4f) return; // Evita registros repetidos seguidos
+        public enum TipoObstaculo { FumacaNaPlaca, CorredorBloqueado }
+        public TipoObstaculo tipo = TipoObstaculo.CorredorBloqueado;
+        public string identificador = "Obstaculo_01";
 
-        ultimoRegistro = Time.time;
-        string nomeEvento = (tipo == TipoObstaculo.FumacaNaPlaca)
-            ? "sign_occluded_encountered"
-            : "corridor_blocked_encountered";
+        private float ultimoRegistro = -10f;
 
-        TelemetryManager.Instance?.RegistrarEvento(nomeEvento, identificador);
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponent<RoboController>() == null) return;
+            if (Time.time - ultimoRegistro < 4f) return; // Evita registros repetidos seguidos
+
+            ultimoRegistro = Time.time;
+            string nomeEvento = (tipo == TipoObstaculo.FumacaNaPlaca)
+                ? "sign_occluded_encountered"
+                : "corridor_blocked_encountered";
+
+            TelemetryManager.Instance?.RegistrarEvento(nomeEvento, identificador);
+        }
     }
 }

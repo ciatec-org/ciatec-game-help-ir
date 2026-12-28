@@ -1,6 +1,9 @@
-public enum CorSetor
+namespace HelpIR
 {
-    Azul,
-    Verde,
-    Amarelo
+    public enum CorSetor
+    {
+        Azul,
+        Verde,
+        Amarelo
+    }
 }

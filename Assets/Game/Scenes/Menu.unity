@@ -920,7 +920,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 65a7aa1097b2ccfb9afa96d692a9d7fb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainMenuController
+  m_EditorClassIdentifier: HelpIR::HelpIR.MenuPrincipalController
   painelOptions: {fileID: 1335637829}
   painelSelecaoFases: {fileID: 458889224}
 --- !u!1 &458889224
@@ -2129,7 +2129,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4f61d090f598dcbd19aff7ab24d0b3a9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LevelSliderController
+  m_EditorClassIdentifier: HelpIR::HelpIR.LevelSliderController
   scrollRect: {fileID: 1274770494}
   contentPanel: {fileID: 1657882220}
   cardFasePrefab: {fileID: 2536244084913787515, guid: 1161a56090a08181cb06028b91902e7c, type: 3}
@@ -2433,7 +2433,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a704994bb407eeec8aff5949dad6091f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SettingsManager
+  m_EditorClassIdentifier: HelpIR::HelpIR.SettingsManager
   mainMixer: {fileID: 24100000, guid: 0b26b80d07261fdf8a607f0ac8e03e34, type: 2}
   control_scheme: 0
   input_gain_keyboard: 1
@@ -2454,7 +2454,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9affb01171ddb06d5a86130043bf9670, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  m_EditorClassIdentifier: HelpIR::HelpIR.GameManager
   faseTutorialPadrao: {fileID: 11400000, guid: 151e0c661cd37ca76845dcc19215e064, type: 2}
   faseAtualSelecionada: {fileID: 0}
 --- !u!1 &1657882219

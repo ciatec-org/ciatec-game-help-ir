@@ -1,30 +1,33 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Collider))]
-public class AreaDoca : MonoBehaviour
+namespace HelpIR
 {
-    void Reset()
+    [RequireComponent(typeof(Collider))]
+    public class AreaDoca : MonoBehaviour
     {
-        Collider col = GetComponent<Collider>();
-        if (col != null)
-            col.isTrigger = true;
-    }
+        void Reset()
+        {
+            Collider col = GetComponent<Collider>();
+            if (col != null)
+                col.isTrigger = true;
+        }
 
-    void OnTriggerEnter(Collider other)
-    {
-        if (other.GetComponent<RoboController>() != null)
-            TelemetryManager.Instance?.DefinirRoboNaDoca(true);
-    }
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.GetComponent<RoboController>() != null)
+                TelemetryManager.Instance?.DefinirRoboNaDoca(true);
+        }
 
-    void OnTriggerStay(Collider other)
-    {
-        if (other.GetComponent<RoboController>() != null)
-            TelemetryManager.Instance?.DefinirRoboNaDoca(true);
-    }
+        void OnTriggerStay(Collider other)
+        {
+            if (other.GetComponent<RoboController>() != null)
+                TelemetryManager.Instance?.DefinirRoboNaDoca(true);
+        }
 
-    void OnTriggerExit(Collider other)
-    {
-        if (other.GetComponent<RoboController>() != null)
-            TelemetryManager.Instance?.DefinirRoboNaDoca(false);
+        void OnTriggerExit(Collider other)
+        {
+            if (other.GetComponent<RoboController>() != null)
+                TelemetryManager.Instance?.DefinirRoboNaDoca(false);
+        }
     }
 }

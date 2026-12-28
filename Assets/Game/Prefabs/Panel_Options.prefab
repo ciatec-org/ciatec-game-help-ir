@@ -696,7 +696,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 96a5fe020e8b1dfd3b3fdcf4458d4287, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PainelOptionsUI
+  m_EditorClassIdentifier: HelpIR::HelpIR.PainelOptionsUI
   sliderBGM: {fileID: 3160700122680226775}
   toggleBGM: {fileID: 8888303458138763100}
   sliderSFX: {fileID: 6946456762594098617}

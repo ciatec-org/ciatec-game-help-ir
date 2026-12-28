@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7bf78d099b2f5620cacfee5991dd7490, type: 3}
   m_Name: Fase_03_Bloqueio
-  m_EditorClassIdentifier: Assembly-CSharp::FaseDataSO
+  m_EditorClassIdentifier: HelpIR::HelpIR.FaseDataSO
   numeroFase: 3
   ehTutorial: 0
   iconeSetorPrincipal: {fileID: 0}
