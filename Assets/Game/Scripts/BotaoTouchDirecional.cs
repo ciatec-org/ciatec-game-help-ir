@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class BotaoTouchDirecional : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+namespace HelpIR
 {
-    public bool estaPressionado { get; private set; }
+    public class BotaoTouchDirecional : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+    {
+        public bool estaPressionado { get; private set; }
 
-    public void OnPointerDown(PointerEventData eventData) => estaPressionado = true;
-    public void OnPointerUp(PointerEventData eventData) => estaPressionado = false;
+        public void OnPointerDown(PointerEventData eventData) => estaPressionado = true;
+        public void OnPointerUp(PointerEventData eventData) => estaPressionado = false;
+    }
 }

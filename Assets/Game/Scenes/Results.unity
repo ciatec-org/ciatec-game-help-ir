@@ -1773,7 +1773,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f1b55fbd2686a9ea5a842a38dedd33ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ResultsController
+  m_EditorClassIdentifier: HelpIR::HelpIR.ResultsController
   txtInfoSessao: {fileID: 1947159251}
   txtMetricasPrincipais: {fileID: 820732793}
   distanciaIdealPorEntrega: 15

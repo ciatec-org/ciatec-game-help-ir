@@ -1,15 +1,18 @@
 using UnityEngine;
 
-public class SetorEntrega : MonoBehaviour
+namespace HelpIR
 {
-    public CorSetor corDesteSetor = CorSetor.Azul;
-
-    void OnTriggerEnter(Collider other)
+    public class SetorEntrega : MonoBehaviour
     {
-        CicloEntregaManager entregas = other.GetComponent<CicloEntregaManager>();
-        if (entregas != null && entregas.estaCarregandoPacote)
+        public CorSetor corDesteSetor = CorSetor.Azul;
+
+        void OnTriggerEnter(Collider other)
         {
-            entregas.TentarEntregarNoSetor(corDesteSetor);
+            CicloEntregaManager entregas = other.GetComponent<CicloEntregaManager>();
+            if (entregas != null && entregas.estaCarregandoPacote)
+            {
+                entregas.TentarEntregarNoSetor(corDesteSetor);
+            }
         }
     }
 }
