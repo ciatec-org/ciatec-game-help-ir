@@ -8031,6 +8031,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 1338436350}
     m_Modifications:
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -8040,7 +8044,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 3
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 1346033190214818586, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_LocalRotation.w
@@ -8073,6 +8077,14 @@ PrefabInstance:
     - target: {fileID: 4772915389162499186, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_Name
       value: Marker_AreaDoca
+      objectReference: {fileID: 0}
+    - target: {fileID: 6338631329275194739, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7450967026141191940, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
