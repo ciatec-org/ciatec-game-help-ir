@@ -8080,7 +8080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6338631329275194739, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7450967026141191940, guid: 9ffb9e1a7a7e45373a6ad9397debd767, type: 3}
       propertyPath: m_Enabled

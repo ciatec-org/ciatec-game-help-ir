@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace HelpIR
 {
@@ -8,6 +9,27 @@ namespace HelpIR
         [Header("Painéis de UI")]
         [SerializeField] private GameObject painelOptions;
         [SerializeField] private GameObject painelSelecaoFases;
+
+        [Header("Botões do Menu")]
+        [SerializeField] private Button botaoJogar;
+        [SerializeField] private Button botaoTutorial;
+        [SerializeField] private Button botaoConfiguracoes;
+        [SerializeField] private Button botaoSair;
+
+        private void Awake()
+        {
+            if (botaoJogar != null)
+                botaoJogar.onClick.AddListener(ClicarStart);
+
+            if (botaoTutorial != null)
+                botaoTutorial.onClick.AddListener(ClicarTutorial);
+
+            if (botaoConfiguracoes != null)
+                botaoConfiguracoes.onClick.AddListener(ClicarOptions);
+
+            if (botaoSair != null)
+                botaoSair.onClick.AddListener(ClicarExit);
+        }
 
         public void ClicarStart()
         {
