@@ -300,12 +300,6 @@ MonoBehaviour:
   acesPreset:
     m_OverrideState: 1
     m_Value: 3
-  agxContrast:
-    m_OverrideState: 0
-    m_Value: 1.193
-  agxMidGrey:
-    m_OverrideState: 0
-    m_Value: 0.18
   hueShiftAmount:
     m_OverrideState: 1
     m_Value: 0
@@ -428,7 +422,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 1
   worldOffset:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: {x: 0, y: 0, z: 0}
 --- !u!114 &-1216621516061285780
 MonoBehaviour:
@@ -465,7 +459,7 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 0
   filter:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0
   downscale:
     m_OverrideState: 1
@@ -553,7 +547,6 @@ MonoBehaviour:
   - {fileID: -6288072647309666549}
   - {fileID: 7518938298396184218}
   - {fileID: -1410297666881709256}
-  - {fileID: -5585039802357900641}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -618,7 +611,7 @@ MonoBehaviour:
   resolution:
     m_OverrideState: 1
     m_Value: 4
-  chromaticAberrationIntensity:
+  chromaticAbberationIntensity:
     m_OverrideState: 1
     m_Value: 0.5
 --- !u!114 &1052315754049611418

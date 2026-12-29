@@ -314,6 +314,12 @@ namespace HelpIR
                 caminhoArquivoSessao = Path.Combine(Application.persistentDataPath, nomeArquivo);
             }
 
+            string diretorio = Path.GetDirectoryName(caminhoArquivoSessao);
+            if (!string.IsNullOrEmpty(diretorio) && !Directory.Exists(diretorio))
+            {
+                Directory.CreateDirectory(diretorio);
+            }
+
             string json = JsonUtility.ToJson(relatorioAtual, true);
             File.WriteAllText(caminhoArquivoSessao, json);
             UltimoArquivoSalvo = caminhoArquivoSessao;
