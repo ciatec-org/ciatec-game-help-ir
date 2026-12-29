@@ -3,4 +3,5 @@
   <Project Path="Assembly-CSharp-Editor.csproj" />
   <Project Path="Assembly-CSharp.csproj" />
   <Project Path="HelpIR.Tests.EditMode.csproj" />
+  <Project Path="HelpIR.Tests.PlayMode.csproj" />
 </Solution>
